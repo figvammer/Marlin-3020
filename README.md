@@ -24,7 +24,7 @@
 | Что | Состояние |
 | --- | --- |
 | База | `MarlinFirmware/Marlin` @ `bugfix-2.1.x` (синхронизация по мере выхода обновлений) |
-| Конфигурация станка | **TODO:** описать, что уже настроено под CNC 3020 |
+| Конфигурация станка | Плата `BOARD_BTT_SKR_V1_4_TURBO`, драйверы TMC2226 (как `TMC2209` UART), окружение `LPC1769` |
 | Проверка на железе | **TODO:** указать, на каком станке/плате проверялось и что именно |
 | Известные ограничения | **TODO:** перечислить |
 
@@ -34,10 +34,11 @@
 
 | Изменение | Файлы | Зачем |
 | --- | --- | --- |
-| **TODO:** конфигурация под плату станка | `Marlin/Configuration.h`, `Marlin/src/pins/...` | **TODO:** модель платы и причина выбора |
-| **TODO:** настройки шпинделя / лазера | `Marlin/Configuration_adv.h` | **TODO:** PWM, Enable, Dir, диапазон S |
-| **TODO:** кинематика / ограничения перемещений | `Marlin/Configuration.h` | **TODO:** рабочее поле, скорости, endstops |
-| **TODO:** экран / интерфейс | `Marlin/Configuration.h` | **TODO:** какая прошивка дисплея используется |
+| Плата `BOARD_BTT_SKR_V1_4_TURBO` | `Marlin/Configuration.h` | Работа на LPC1769, окружение `LPC1769` |
+| Драйверы TMC2226 как `TMC2209` | `Marlin/Configuration.h` | UART-совместимость; переключатели UART на плате должны быть включены |
+| Шпиндель / лазер | `Marlin/Configuration_adv.h` | **TODO:** PWM, Enable, Dir, диапазон S |
+| Кинематика / рабочее поле | `Marlin/Configuration.h` | **TODO:** размеры CNC 3020, скорости, endstops |
+| TFT35 V3.0.1 | — | Дисплей со своей прошивкой, драйвер в Marlin не требуется |
 
 > Не удаляйте заголовки с copyright и файл `LICENSE`: Marlin распространяется по GPL-3.0, и производный форк обязан сохранять лицензию и исходники.
 
@@ -46,11 +47,12 @@
 | Компонент | Значение |
 | --- | --- |
 | Станок | CNC 3020 (**TODO:** уточнить рабочее поле, например 300×200 мм) |
-| Плата / MCU | **TODO:** например `BOARD_...`, MCU |
-| Прошивка дисплея (если есть) | **TODO** |
+| Плата / MCU | BigTreeTech SKR V1.4 Turbo, LPC1769 (`BOARD_BTT_SKR_V1_4_TURBO`) |
+| Драйверы | TMC2226 × 4 — настраиваются как `TMC2209` (UART) |
+| Дисплей | BigTreeTech TFT35 V3.0.1 — своя прошивка / Marlin Mode |
 | Шпиндель / лазер | **TODO:** тип, способ управления (реле / 0–10 В / PWM) |
 | Endstops | **TODO:** тип и расположение |
-| Питание / драйверы | **TODO** |
+| Питание | **TODO** |
 
 ## Быстрый старт
 
@@ -71,14 +73,15 @@
    platformio run -e <environment>
    platformio run -e <environment> -t upload
    ```
-   где `<environment>` — имя окружения из `platformio.ini` (например, `mega2560`, `STM32F103RC_btt` и т.д. — зависит от платы).
+   где `<environment>` — имя окружения из `platformio.ini`; для вашей платы это `LPC1769`.
 6. Перед запуском шпинделя проверьте направления осей, endstops и аварийное отключение **без** установленного инструмента.
 
 ## Настройка под ЧПУ
 
 Marlin изначально рассчитан на 3D-принтеры, поэтому для фрезерования/гравировки важно явно проверить:
 
-- `MOTHERBOARD` и файл пинов в `Marlin/src/pins/` — ножевки CNC часто используют нестандартные платы;
+- `MOTHERBOARD BOARD_BTT_SKR_V1_4_TURBO` и пины `Marlin/src/pins/lpc1769/pins_BTT_SKR_V1_4_TURBO.h`;
+- драйверы TMC2226 заданы как `TMC2209` в `Marlin/Configuration.h` — включите UART-переключатели на SKR 1.4 Turbo и проверьте адреса драйверов;
 - `SPINDLE_FEATURE` или `LASER_FEATURE` в `Marlin/Configuration_adv.h` (секция `@section cnc`) — включает `M3`, `M4`, `M5`;
 - `SPINDLE_LASER_ACTIVE_STATE`, `SPINDLE_LASER_USE_PWM`, `SPINDLE_LASER_PWM_INVERT`, `SPINDLE_LASER_FREQUENCY` — уровень включения, PWM и его частота; выводы задаются в файле пинов (`SPINDLE_LASER_PWM_PIN`, `SPINDLE_DIR_PIN`, `SPINDLE_LASER_ENA_PIN`);
 - `AIR_EVACUATION` / `AIR_ASSIST` — опциональное управление пылеудалением и обдувом (`M10`/`M11`, `M8`/`M9`);
