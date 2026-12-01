@@ -21,6 +21,10 @@
 | [bigtreetech/docs](https://github.com/bigtreetech/docs) | общая документация BTT по платам | нет файла лицензии | по необходимости |
 | [grblHAL](https://github.com/grblHAL/core) | 32-битный наследник GRBL | GPL-3.0 | не скачан, только как альтернатива |
 
+Локальный архив занимает ≈ 640 МБ (рабочие копии полных клонов).
+Клон `grbl` стоит на теге `v1.1f.20170801` в detached HEAD — чтобы сравнить с последним
+релизом, достаточно `git -C reference/grbl checkout v1.1h.20190825`.
+
 ## Смежные материалы
 
 - [Marlin Documentation](https://marlinfw.org/docs/basics/install.html) — установка и сборка.
