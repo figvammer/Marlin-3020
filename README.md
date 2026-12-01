@@ -97,15 +97,27 @@ Marlin изначально рассчитан на 3D-принтеры, поэ�
 
 ## Синхронизация с апстримом
 
-Добавьте upstream как удалённый репозиторий и периодически подтягивайте изменения:
+В форке уже настроен remote `upstream` (проверить: `git remote -v`). Если его нет:
 
 ```sh
 git remote add upstream https://github.com/MarlinFirmware/Marlin.git
-git fetch upstream bugfix-2.1.x
-git merge upstream/bugfix-2.1.x
 ```
 
-После Merge проверьте конфликты в конфигурации и сборку. Не делайте `git reset --hard upstream/bugfix-2.1.x`, если в форке есть собственные изменения — они будут потеряны.
+Порядок обновления:
+
+```sh
+git fetch upstream bugfix-2.1.x
+git rebase upstream/bugfix-2.1.x
+git push --force-with-lease origin bugfix-2.1.x
+```
+
+Форк персональный, все коммиты в нём свои, поэтому используется **rebase**, а не merge: история остаётся линейной и читается как последовательность изменений без merge-коммитов. Побочный эффект — rebase переписывает хеши ваших коммитов, поэтому после него нужен `push --force-with-lease`.
+
+`--force-with-lease` вместо `--force` — страховка: push пройдёт, только если на `origin` нет коммитов, которых у вас локально нет.
+
+Конфликты обычно возникают только в `Marlin/Configuration.h`, `Marlin/Configuration_adv.h` и `Marlin/Version.h`. После rebase проверьте сборку.
+
+Не делайте `git reset --hard upstream/bugfix-2.1.x` — это сотрёт ваши изменения.
 
 ## Полезные ссылки
 
