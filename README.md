@@ -105,11 +105,21 @@ git merge upstream/bugfix-2.1.x
 
 ## Полезные ссылки
 
+**Marlin:**
 - [Официальная документация Marlin](//marlinfw.org/)
-- [Генератор конфигурации / готовые конфигурации](//github.com/MarlinFirmware/Configurations/tree/bugfix-2.1.x)
+- [Конфигурации MarlinFirmware/Configurations](//github.com/MarlinFirmware/Configurations/tree/bugfix-2.1.x)
 - [Список G-code команд](//marlinfw.org/docs/gcode/G000-G001.html)
 - [Руководства контрибьюторов репозитория](buildroot/skills/README.md)
 - [Описание архитектуры кода](AGENTS.md)
+
+**Железо BTT (reference):**
+- [BTT SKR V1.4 / V1.4 Turbo — hardware, pinout, прошивки](//github.com/bigtreetech/BIGTREETECH-SKR-V1.3/tree/master/BTT%20SKR%20V1.4)
+- [SKR V1.4 Turbo — pinout](//github.com/bigtreetech/BIGTREETECH-SKR-V1.3/blob/master/BTT%20SKR%20V1.4/Hardware/SKR-V1.4-Turbo-pinout.jpg)
+- [SKR V1.4 — документация BTT](//github.com/bigtreetech/docs/blob/master/docs/SKR%20V1.4.md)
+- [BTT Stepper Motor Driver — TMC2226 (manual, datasheet)](//github.com/bigtreetech/BIGTREETECH-Stepper-Motor-Driver/tree/master/TMC2226)
+- [BTT TFT35 V3.0 — прошивка и документация](//github.com/bigtreetech/BIGTREETECH-TFT35-V3.0)
+
+Локальные мануалы/даташиты складывайте в `reference/` — эта папка в `.gitignore` и не попадает в репозиторий.
 
 ## Лицензия и атрибуция
 

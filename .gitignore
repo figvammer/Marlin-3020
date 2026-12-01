@@ -166,6 +166,10 @@ __pycache__
 # IOLogger logs
 *_log.csv
 
+# Local reference materials (datasheets, manuals, vendor repos)
+# Keep these outside Git; add links to README instead.
+/reference/
+
 # Misc.
 *~
 *.orig
