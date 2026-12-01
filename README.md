@@ -56,6 +56,7 @@
 | Endstops | **TODO:** тип и расположение |
 
 Подробный паспорт и план перевода: [docs/hardware-cnc3020-pro-max.md](docs/hardware-cnc3020-pro-max.md).
+Ссылки на схемы, мануалы и исходники: [docs/reference-index.md](docs/reference-index.md).
 
 ## Быстрый старт
 
